@@ -24,7 +24,7 @@ export default function HowItWorks() {
       </div>
       <div className="card max-w-3xl">
         <h2 className="font-semibold">What is real here, and what is sample</h2>
-        <p className="mt-1 text-muted">The locks, the tabs and the profit calculator run as shown; the calculator has unit tests. The report text is written by hand for one invented idea. No model is called, no payment is taken and nothing is stored on a server.</p>
+        <p className="mt-1 text-muted">The locks, the tabs, the profit calculator and the free score run as shown; the calculator and the score have unit tests. The free score comes from a few plain rules here, where the product would use a short prompt. The sample installs to a home screen through a web manifest and a small service worker that caches only an offline notice. The report text is written by hand for one invented idea. No model is called, no payment is taken and nothing is stored on a server.</p>
       </div>
     </article>
   );

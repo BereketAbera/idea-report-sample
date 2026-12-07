@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import { site } from "@/site";
+import { Install } from "@/components/install";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
-export const metadata: Metadata = { title: site.name, description: site.tagline };
+export const metadata: Metadata = { title: site.name, description: site.tagline, appleWebApp: { capable: true, title: site.name, statusBarStyle: "black-translucent" }, icons: { apple: "/icon-192.png" } };
+export const viewport = { themeColor: "#0a0c10" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -21,7 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <Link key={n.href} href={n.href} className="hover:text-text">{n.label}</Link>
               ))}
             </nav>
-            <span className="badge ml-auto">Sample · fictional data</span>
+            <span className="ml-auto flex items-center gap-3"><Install /><span className="badge">Sample · fictional data</span></span>
           </div>
         </header>
         <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-8">{children}</main>
